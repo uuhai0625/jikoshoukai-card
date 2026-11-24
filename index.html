@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script>
+  (function() {
+    var GA_ID = 'G-X3ENN71YEN';
+    var isLocalDev = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+    if (isLocalDev) return;
+    try { if (/[?&]no_ga=0/.test(location.search)) localStorage.removeItem('no_ga'); if (/[?&]no_ga=1/.test(location.search)) localStorage.setItem('no_ga', '1'); if (localStorage.getItem('no_ga') === '1') return; } catch (e) {}
+    var gaQ = new URLSearchParams(location.search); if (gaQ.get('obs') === '1' || gaQ.get('no_ga') === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    document.addEventListener('click', function(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="booth.pm"]:not([href*="/search"])') : null;
+      if (!a) return;
+      gtag('event', 'booth_click', { link_url: a.href, link_id: a.id || '', link_text: (a.textContent || '').trim().slice(0, 40) });
+    });
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="自己紹介カードを無料で作成(登録不要)。オタク・推し活/社会人・職場/小学生/中高生/シンプルの項目テンプレートを選んで書き込むだけ。アイコン画像も丸く入れられ、X(Twitter)用の画像保存とA4印刷に。空欄のまま印刷すれば手書き用の自己紹介シートにも。">
+<link rel="canonical" href="https://uuhai0625.github.io/jikoshoukai-card/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="自己紹介カードメーカー|自己紹介カードを無料で作成・テンプレート(オタク・社会人・小学生)・X(Twitter)画像・A4印刷">
+<meta property="og:description" content="自己紹介カードを無料で作成(登録不要)。オタク・推し活/社会人・職場/小学生/中高生/シンプルの項目テンプレートを選んで書き込むだけ。アイコン画像も丸く入れられ、X(Twitter)用の画像保存とA4印刷に。空欄のまま印刷すれば手書き用の自己紹介シートにも。">
+<meta property="og:url" content="https://uuhai0625.github.io/jikoshoukai-card/">
+<meta property="og:image" content="https://uuhai0625.github.io/jikoshoukai-card/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>自己紹介カードメーカー|自己紹介カードを無料で作成・テンプレート(オタク・社会人・小学生)・X(Twitter)画像・A4印刷</title>
+<style>
+  :root {
+    --bg: #f7f3f6;
+    --panel: #ffffff;
+    --border: #e4dbe2;
+    --field-border: #6f6472;
+    --text: #2a2230;
+    --muted: #5d5462;
+    --accent: #b8487a;
+    --accent-dark: #8a2f5a;
+    --ng: #b3261e;
+    --locked: #d6c8d2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  header { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; padding: 24px 20px 18px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+  header p { margin: 0; font-size: .9rem; }
+  main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 50px; }
+  main > * { min-width: 0; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .layout > div { min-width: 0; }
+  .layout > .col-pv { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+  section.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+  section.card h2 { margin: 0 0 6px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .desc { color: var(--muted); font-size: .84rem; margin: 0 0 12px; }
+  .fine { color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
+  .badge { display: inline-block; font-size: .7rem; padding: 2px 8px; border-radius: 999px; background: #fff1cc; color: #7a5600; font-weight: bold; }
+  .hidden { display: none !important; }
+  label.field { display: block; margin-bottom: 12px; }
+  .lbl { font-size: .85rem; font-weight: bold; display: block; }
+  .hint { font-size: .78rem; color: var(--muted); font-weight: normal; display: block; margin-top: 2px; }
+  input[type=text], select { width: 100%; margin-top: 5px; padding: 8px 10px; min-height: 44px; border: 1px solid var(--field-border); border-radius: 8px; font-size: 1rem; font-family: inherit; background: #fff; color: var(--text); }
+  input[type=file] { margin-top: 5px; min-height: 44px; font-size: .9rem; max-width: 100%; }
+  input[type=color] { width: 56px; height: 44px; margin-top: 5px; }
+  .check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .9rem; cursor: pointer; }
+  .check input { width: 22px; height: 22px; }
+  .row2 { display: flex; gap: 12px; }
+  .row2 > * { flex: 1; min-width: 0; }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { min-height: 44px; padding: 9px 16px; border-radius: 8px; font-size: .88rem; cursor: pointer; border: 1px solid var(--field-border); background: #fff; color: var(--text); font-family: inherit; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+  .btn.small { min-width: 44px; padding: 6px 8px; }
+  .btn.link { border: 0; background: none; color: var(--muted); text-decoration: underline; padding: 6px 0; }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+  .btn-row .btn { flex: 1; }
+  .status { font-size: .82rem; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
+  .status.err, .err { color: var(--ng); font-weight: bold; }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .item { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 44px 44px 44px; gap: 6px; align-items: center; padding: 6px 0; border-top: 1px dashed var(--border); }
+  .item input { margin-top: 0; min-width: 0; }
+  .item .btn.small { padding: 6px 0; }
+  .preview { border: 1px solid var(--border); border-radius: 8px; background: #ece6ea; padding: 12px; text-align: center; }
+  .preview img { max-width: 100%; max-height: 66vh; height: auto; box-shadow: 0 2px 10px rgba(0,0,0,.18); background: #fff; }
+  .info { font-size: .84rem; margin-top: 8px; }
+  .warn { font-size: .84rem; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #fff4e0; border: 1px solid #e6b45c; color: #5c3b00; }
+  .warn:empty { display: none; }
+  .guide { font-size: .86rem; }
+  .guide ul, .guide ol { padding-left: 1.3em; margin: 6px 0; }
+  .guide li { margin: 4px 0; }
+  .locked-panel { border: 1px dashed var(--locked); border-radius: 10px; padding: 16px; text-align: center; color: var(--muted); background: #fcf9fb; }
+  .locked-panel .lead { color: var(--text); font-weight: bold; }
+  .locked-panel .feat-list { text-align: left; max-width: 600px; margin: 10px auto; font-size: .85rem; padding-left: 1.2em; }
+  .buy-btn { display: inline-block; margin-top: 8px; background: var(--accent-dark); color: #fff; font-weight: bold; padding: 11px 22px; border-radius: 999px; text-decoration: none; font-size: .9rem; }
+  footer { max-width: 1040px; margin: 0 auto; padding: 0 16px 40px; font-size: .8rem; color: var(--muted); }
+  footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
+  #printArea img { display: block; width: 210mm; height: 297mm; }
+  @media screen { #printArea { display: none; } }
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    body { background: #fff; }
+    body > *:not(#printArea) { display: none !important; }
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .layout > .col-pv { display: contents; }
+    #result-card { order: -1; position: sticky; top: 0; z-index: 5; margin-bottom: 0; padding: 8px 10px; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+    #result-card h2 { display: none; }
+    #result-card .preview { padding: 6px; }
+    #result-card .preview img { max-height: 30vh; }
+    body.typing #result-card .preview img { max-height: 15vh; }
+    #save-card { order: 2; }
+    html { scroll-padding-top: 34vh; }
+  }
+  @media (max-width: 600px) {
+    .row2 { flex-direction: column; gap: 0; }
+    .item { grid-template-columns: minmax(0, 1fr) 44px 44px 44px; }
+    .item input.v { grid-column: 1 / -1; order: 5; }
+    section.card { padding: 16px 14px; }
+  }
+</style>
+<!--ANSHIN_CSS_START--><style>:root{--anshin-w:1008px;--anshin-pad:16px}.anshin-strip,.anshin{box-sizing:border-box;width:min(var(--anshin-w),calc(100% - 2 * var(--anshin-pad)));margin-left:auto;margin-right:auto}.anshin-strip{list-style:none;margin-top:10px;margin-bottom:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:.8rem;line-height:1.5}.anshin-strip li{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:999px;background:rgba(20,120,90,.07)}.anshin-strip li.anshin-more{border:0;background:none;padding:3px 2px}.anshin-strip a,.anshin a{color:inherit}.anshin{margin-top:18px;margin-bottom:18px;padding:14px 18px;border:1px solid rgba(20,120,90,.45);border-radius:10px;background:rgba(20,120,90,.05);font-size:.86rem;line-height:1.7}.anshin h2{font-size:1rem;margin:0 0 6px}.anshin p{margin:0 0 6px}.anshin ul{margin:0;padding-left:1.2em}.anshin li{margin:3px 0}.anshin details{margin-top:6px}.anshin summary{cursor:pointer;font-weight:bold}.anshin .anshin-meta{margin:8px 0 0;font-size:.8rem;opacity:.85}@media print{.anshin,.anshin-strip{display:none!important}}</style><!--ANSHIN_CSS_END-->
+<!--UPSELL_CSS_START--><style>.upsell-top{box-sizing:border-box;width:min(var(--anshin-w,880px),calc(100% - 2 * var(--anshin-pad,16px)));margin:12px auto 0;font-size:.85rem;line-height:1.6}.upsell-top a{color:inherit}.upsell-assure{list-style:none;margin:12px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.8rem;line-height:1.5}.upsell-assure li{padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:12px;background:rgba(20,120,90,.06)}.upsell-terms{margin:8px 0 0;font-size:.78rem;line-height:1.6;opacity:.85}.upsell-toast{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;box-sizing:border-box;width:min(520px,calc(100% - 24px));padding:14px 56px 14px 16px;border-radius:12px;background:#fff;color:#222;border:1px solid #c9c2d6;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:.88rem;line-height:1.6}.upsell-toast p{margin:0 0 6px;font-weight:bold}.upsell-toast ul{margin:0 0 10px;padding-left:1.2em}.upsell-toast li{margin:2px 0}.upsell-toast .upsell-note{display:block;margin-top:6px;font-size:.75rem;color:#555}.upsell-toast .upsell-go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#c9283e;color:#fff;font-weight:bold;text-decoration:none}.upsell-toast.upsell-calm .upsell-go{background:#3f4a63}.upsell-toast .upsell-go:focus-visible,.upsell-toast .upsell-x:focus-visible{outline:3px solid #2560c4;outline-offset:2px}.upsell-toast .upsell-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#555;font-size:1.3rem;line-height:1;cursor:pointer}.upsell-inline{white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:2px}@media print{.upsell-top,.upsell-assure,.upsell-terms,.upsell-toast,.upsell-inline{display:none!important}}</style><!--UPSELL_CSS_END-->
+<!--JSONLD_START--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"自己紹介カードメーカー(無料の自己紹介カード作成ツール)","url":"https://uuhai0625.github.io/jikoshoukai-card/","description":"自己紹介カードを無料で作成(登録不要)。オタク・推し活/社会人・職場/小学生/中高生/シンプルの項目テンプレートを選んで書き込むだけ。アイコン画像も丸く入れられ、X(Twitter)用の画像保存とA4印刷に。空欄のまま印刷すれば手書き用の自己紹介シートにも。","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}}</script><!--JSONLD_END-->
+</head>
+<body>
+
+<header>
+  <h1>自己紹介カードメーカー(無料の自己紹介カード作成ツール)</h1>
+  <p>項目のテンプレート(オタク・社会人・小学生など)を選んで書き込むだけで、自己紹介カードを作ります。SNS用の画像保存とA4印刷に。書かずに印刷すれば手書き用のシートにもなります。登録不要・ブラウザだけで使えます</p>
+</header>
+<!--ANSHIN_STRIP_START-->
+<ul class="anshin-strip" aria-label="データの扱い">
+  <li><span aria-hidden="true">✓</span> 入力内容はこの端末の中だけで処理</li>
+  <li><span aria-hidden="true">✓</span> 登録・ログイン不要</li>
+  <li><span aria-hidden="true">✓</span> 仕組みを公開中</li>
+  <li class="anshin-more"><a href="#anshin">データの扱いをくわしく</a></li>
+</ul>
+<!--ANSHIN_STRIP_END-->
+<!--UPSELL_TOP_START--><p class="upsell-top no-print" id="upsellTop">このページは無料のまま使えます。機能を増やしたい方は <a href="#pro-section">買い切り版(¥100・1回払い)<span aria-hidden="true"> ↓</span></a></p><!--UPSELL_TOP_END-->
+
+<main>
+<div class="layout">
+<div>
+
+  <section class="card" id="who-card">
+    <h2>① 名前と見出し</h2>
+    <div class="row2">
+      <label class="field">
+        <span class="lbl">名前</span>
+        <input type="text" id="in-name" maxlength="20" value="" placeholder="例: ねこまる" data-save>
+      </label>
+      <label class="field">
+        <span class="lbl">見出し</span>
+        <input type="text" id="in-title" maxlength="20" value="" placeholder="自己紹介カード" data-save>
+      </label>
+    </div>
+    <label class="field">
+      <span class="lbl">アイコン(丸く切り抜きます)</span>
+      <input type="file" id="in-icon" accept="image/png,image/jpeg,image/webp">
+      <span class="hint">画像はこの端末の中だけで使い、どこにも送りません(保存もしません)</span>
+    </label>
+    <div class="status" id="iconSt" role="status"></div>
+    <div class="btn-row hidden" id="iconFields" style="margin-top:0;"><button class="btn" type="button" id="iconClear">アイコンを外す</button></div>
+    <button class="btn link" type="button" id="resetAll">入力を全部消す</button>
+  </section>
+
+  <section class="card" id="items-card">
+    <h2>② 項目</h2>
+    <p class="desc">テンプレートを選ぶと項目の名前が入ります。項目の名前も書きかえられます。中身を空のままにすると、その欄は手書き用の線になります(空のまま印刷すれば手書き用シート)。</p>
+    <label class="field">
+      <span class="lbl">テンプレート(選ぶと項目が入れかわります)</span>
+      <select id="preset">
+        <option value="">選ぶ…</option>
+        <option value="otaku">オタク・推し活</option>
+        <option value="work">社会人・職場</option>
+        <option value="kids">小学生・子ども(ひらがな)</option>
+        <option value="school">中学生・高校生・クラス</option>
+        <option value="simple">シンプル</option>
+        
+      </select>
+    </label>
+    <ul class="items" id="items"></ul>
+    <div class="btn-row"><button class="btn" type="button" id="addItem">＋ 項目を足す</button></div>
+    <div class="status" id="itemSt" role="status"></div>
+  </section>
+
+  <section class="card" id="look-card">
+    <h2>③ デザインと大きさ</h2>
+    <div class="row2">
+      <label class="field">
+        <span class="lbl">色</span>
+        <select id="in-theme" data-save>
+          <option value="pink" selected>ピンク</option>
+          <option value="blue">ブルー</option>
+          <option value="mint">ミント</option>
+          <option value="yellow">イエロー</option>
+          <option value="purple">パープル</option>
+          <option value="mono">モノクロ(印刷向け)</option>
+          
+        </select>
+      </label>
+      <label class="field">
+        <span class="lbl">大きさ</span>
+        <select id="in-size" data-save>
+          <option value="wide" selected>横長 16:9(1920×1080・X/Twitter)</option>
+          <option value="post">縦長 4:5(1080×1350・Instagram)</option>
+          <option value="square">正方形(1080×1080)</option>
+          <option value="a4">A4 縦(印刷・掲示用)</option>
+        </select>
+      </label>
+    </div>
+    
+  </section>
+
+</div>
+<div class="col-pv">
+  <section class="card" id="result-card">
+    <h2>見本</h2>
+    <div class="preview"><img id="pvImg" alt="自己紹介カードの見本"></div>
+  </section>
+  <section class="card" id="save-card">
+    <h2>④ 保存と印刷</h2>
+    <div class="warn" id="warn" aria-live="polite"></div>
+    <div class="info" id="info"></div>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="saveBtn">画像を保存(PNG)</button>
+      <button class="btn" type="button" id="printBtn">A4で印刷する</button>
+    </div>
+    <div class="status" id="st" role="status"></div>
+    <ul class="fine" style="padding-left:1.2em;">
+      <li>パソコンは「ダウンロード」のフォルダに保存されます。iPhoneは「ファイル」アプリのダウンロードに入ります。</li>
+      <li>スマホは、見本の画像を長押しして写真に保存することもできます。</li>
+      <li>印刷はA4縦です。印刷画面で倍率を100%(または「用紙に合わせる」)にしてください。</li>
+    </ul>
+  </section>
+</div>
+</div>
+
+  <section class="card" id="pro-section">
+    <h2>テンプレート10種・背景の柄・好きな色 <span class="badge">買い切り版 ¥100(税込)</span></h2>
+    <div class="locked-panel">
+      <p class="lead">かわいくしたい人、いろいろな場面で使い分けたい人に。</p>
+      <p>このページの機能は無料でそのまま使えます(テンプレート5種・項目は8個まで)。買い切り版(ダウンロード購入)では、次の機能が増えます:</p>
+      <ul class="feat-list">
+        <li><strong>テンプレートが10種に</strong>: かわいい・量産型/VTuber・配信者/サークル・部活の新歓/趣味のオフ会/新入社員・研修 を追加</li>
+        <li><strong>背景の柄</strong>: ドット・チェック・ストライプ・ハート・星</li>
+        <li><strong>好きな色</strong>(推し色・チームの色に)</li>
+        <li><strong>項目を12個まで</strong>(無料版は8個まで)</li>
+        <li><strong>パソコンで使うHTMLファイルです</strong>(スマホでの動作は保証していません。スマホの方は、このページの無料版をお使いください)。ダブルクリックで開くだけ、ネットにつながっていなくても使えます</li>
+      </ul>
+      <p class="fine">※買い切り版はパソコン(Windows・Mac)用です。iPad・スマホでは使えません。</p>
+<!--UPSELL_ASSURE_START--><ul class="upsell-assure" aria-label="買い切り版について"><li>¥100(税込)の1回払い・月額なし</li><li>パソコン向けのHTMLファイル(スマホでは開けない機種あり)</li><li>ネットにつながっていなくても動く</li><li>BOOTHで購入(クレジットカード・楽天ペイは手数料なし、コンビニ・銀行払いは別途手数料)</li></ul><!--UPSELL_ASSURE_END-->
+      <a class="buy-btn" href="https://uuhai0625.booth.pm/items/9216456" id="buyLink" target="_blank" rel="noopener">買い切り版を見る(BOOTH・新しいタブ)</a><!--UPSELL_TERMS_START--><p class="upsell-terms">販売者の情報・返品などの販売条件は、BOOTHの商品ページでご確認ください。BOOTHでの購入にはpixivのアカウントが必要です。</p><!--UPSELL_TERMS_END-->
+    </div>
+  </section>
+
+  <section class="card guide" id="guide">
+    <h2>自己紹介カードの作り方</h2>
+    <ol>
+      <li>①に名前を入れ、アイコンにしたい画像があれば選びます。</li>
+      <li>②でテンプレートを選び、それぞれの中身を書きます。項目の名前は自由に書きかえられます。</li>
+      <li>③で色と大きさを選び、「画像を保存」でSNS用の画像に、「A4で印刷する」で紙にします。</li>
+    </ol>
+    <h2 style="margin-top:16px;">よくある疑問</h2>
+    <ul>
+      <li><strong>手書き用のシートにしたい(学校・新学期・研修など)</strong>: 中身を空のまま「A4で印刷する」を押すと、項目の名前と書きこむ線だけのシートになります。色を「モノクロ」にするとインクを節約できます。</li>
+      <li><strong>アイコンに使う画像は?</strong> 自分で描いた絵や、自分で撮った写真など、使ってよい画像を選んでください。アニメやゲームの公式の画像を使ったカードをSNSに載せると、権利者の決まりに反することがあります。友だちなど、ほかの人が写った写真は、その人に聞いてから使ってください。</li>
+      <li><strong>SNSに載せるときの注意</strong>: 本名・学校名・住所・最寄り駅・顔写真・生まれた年などの個人情報は書かないほうが安全です。小学生・中学生のカードをSNSに載せるときは、おうちの人といっしょに確かめてください。</li>
+      <li><strong>入れた内容は?</strong> このブラウザの中だけで処理し、どこにも送信しません。次に開いたときのために、このブラウザに入力内容を残します(画像は残しません)。共用のパソコンでは、使い終わったら「入力を全部消す」を押してください。</li>
+    </ul>
+  </section>
+
+</main>
+
+<!--ANSHIN_START-->
+<section class="anshin" id="anshin" aria-labelledby="anshin-title">
+  <h2 id="anshin-title">データの扱いについて</h2>
+  <p>このページには、入力した内容を受け取る仕組みがありません。文字も画像も、あなたのスマホやパソコンの中だけで処理されます。</p>
+  <ul>
+    <li>画像などのファイルを選んでも、アップロードはされません。端末の中で読み込んで処理します。</li>
+    <li>会員登録・ログイン・メールアドレスの入力はありません。</li>
+    <li>自分で確かめたい方へ: ページを開いたあと機内モードにしても、そのまま使えます。</li>
+  </ul>
+  <details>
+    <summary>もっとくわしく(保存・アクセス解析・公開について)</summary>
+    <ul>
+      <li>保存されるデータは、この端末のこのブラウザの中にだけ残ります(localStorage・sessionStorage)。共用のパソコンでは使い終わったら消してください。</li>
+      <li>アクセス解析(Google Analytics)のため、見たページのURL・参照元・端末やブラウザの種類・おおよその地域(IPアドレスから推定)・Cookieの識別子・BOOTHへのリンクのクリック・どのボタンを押したか(回数や選んだ設定を含む)がGoogleに送られます。目的は利用状況の把握です。入力した文字や画像は送りません。(<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用</a>/<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">計測を止めるアドオン</a>。止めてもツールはそのまま使えます)</li>
+      <li>このツールの結果や作成物は目安です。入稿・契約・販売などの前には、印刷所や公式の情報でご確認ください。</li>
+      <li>処理の中身はすべて公開しています(詳しい方向け: <a href="https://github.com/uuhai0625/jikoshoukai-card" target="_blank" rel="noopener">GitHub</a>)。</li>
+    </ul>
+  </details>
+  <p class="anshin-meta">作っている人: ウーハイ(個人開発)/不具合・ご質問は<a href="https://x.com/uuhai0625" target="_blank" rel="noopener">X(@uuhai0625)</a>へ/<a href="https://uuhai0625.github.io/" target="_blank" rel="noopener">ほかのツール</a>/この説明の更新日: 2026-10-13</p>
+</section>
+<!--ANSHIN_END-->
+
+<footer>
+  <p id="privacyNote">本ツールは完全にブラウザ内で動作し、入力した内容はどこにも送信されません。</p>
+  <p><a href="https://uuhai0625.booth.pm/" target="_blank" rel="noopener">他のツールも見る(BOOTHショップ)</a></p>
+  <p>不具合・ご要望は X <a href="https://x.com/uuhai0625" target="_blank" rel="noopener">@uuhai0625</a> まで。</p>
+  <p class="related-tools no-print">関連する無料ツール: <a href="https://uuhai0625.github.io/oshikatsu-meishi/" target="_blank" rel="noopener">推し活名刺メーカー</a> ・ <a href="https://uuhai0625.github.io/oshikatsu-nafuda/" target="_blank" rel="noopener">推し活名札メーカー</a> ・ <a href="https://uuhai0625.github.io/setlist-maker/" target="_blank" rel="noopener">セトリ画像メーカー</a> ・ <a href="https://uuhai0625.github.io/#free-tools">ツール一覧</a></p>
+</footer>
+
+<div id="printArea"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var EDITION = "free"; // "full" で買い切り完全版
+
+  function track(name, params) {
+    if (!window.dataLayer) return;
+    (function () { window.dataLayer.push(arguments); })("event", name, params || {});
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function setSt(id, msg, err) { var e = $(id); e.textContent = msg; e.classList.toggle("err", !!err); }
+
+  var LAST_KEY = "jikoshoukai_last_v1";
+  var MAX_ITEMS = 8, K_MAX = 12, V_MAX = 40, kidsMode = false;
+  var SIZES = { wide: [1920, 1080], post: [1080, 1350], square: [1080, 1080], a4: [2480, 3508] };
+  var THEMES = {
+    pink:   { bg: "#fde8f0", card: "#ffffff", accent: "#d14d86", fg: "#3a2330", sub: "#7a5a6a", line: "#e9c3d4" },
+    blue:   { bg: "#e3effc", card: "#ffffff", accent: "#2f6fbf", fg: "#1f2a3a", sub: "#566377", line: "#c3d7ef" },
+    mint:   { bg: "#e2f5ee", card: "#ffffff", accent: "#23926b", fg: "#1e3029", sub: "#52695f", line: "#bfe2d4" },
+    yellow: { bg: "#fff4cf", card: "#ffffff", accent: "#c27b0e", fg: "#3a2e14", sub: "#6e6040", line: "#f0dca0" },
+    purple: { bg: "#efe7fb", card: "#ffffff", accent: "#7b4fc4", fg: "#2c2240", sub: "#625677", line: "#d7c8f0" },
+    mono:   { bg: "#ffffff", card: "#ffffff", accent: "#333333", fg: "#111111", sub: "#555555", line: "#bbbbbb" }
+  };
+  var PRESETS = {
+    otaku: ["推し", "好きなジャンル", "推し歴", "呼び方", "活動", "苦手・地雷", "無言フォロー・FRB", "ひとこと"],
+    work: ["所属・担当", "出身地", "趣味", "好きな食べ物", "休日の過ごし方", "最近ハマっていること", "特技", "ひとこと"],
+    kids: ["たんじょうび", "すきなたべもの", "すきなあそび", "すきなきょうか", "とくいなこと", "すきなどうぶつ", "しょうらいのゆめ", "ひとこと"],
+    school: ["呼んでほしい名前", "誕生日", "部活", "好きな教科", "好きな食べ物", "好きな音楽", "がんばりたいこと", "ひとこと"],
+    simple: ["誕生日", "趣味", "好きなもの", "特技", "最近のマイブーム", "ひとこと"]
+  };
+  var FONT = '"Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", sans-serif';
+
+  // 買い切り版で差し替えるフック(無料版では何もしない)
+  var extendSettings = function (s) { return s; };
+  var syncExtra = function () {};
+  var drawPattern = function () {};
+
+  function oneLine(v, n) { return Array.from(String(v == null ? "" : v).replace(/\s+/g, " ").trim()).slice(0, n).join(""); }
+  function presetItems(key) { return (PRESETS[key] || PRESETS.simple).slice(0, MAX_ITEMS).map(function (k) { return { k: k, v: "" }; }); }
+  var items = presetItems("simple");
+  function cleanItems(raw) {
+    if (!Array.isArray(raw)) return presetItems("simple");
+    return raw.slice(0, MAX_ITEMS).map(function (x) { x = x && typeof x === "object" ? x : {}; return { k: oneLine(x.k, K_MAX), v: oneLine(x.v, V_MAX) }; });
+  }
+
+  // ===== 項目の入力欄 =====
+  function itemsUi(focus) {
+    var ul = $("items"); ul.innerHTML = "";
+    items.forEach(function (it, i) {
+      var li = el("li", { class: "item" });
+      var k = el("input", { type: "text", class: "k", maxlength: String(K_MAX), "aria-label": (i + 1) + "番目の項目の名前", placeholder: "項目" }); k.value = it.k;
+      k.addEventListener("input", function () { it.k = oneLine(k.value, K_MAX); changed(); });
+      var v = el("input", { type: "text", class: "v", maxlength: String(V_MAX), "aria-label": (i + 1) + "番目の中身(" + (it.k || "項目") + ")", placeholder: "空なら手書き用の線" }); v.value = it.v;
+      v.addEventListener("input", function () { it.v = oneLine(v.value, V_MAX); changed(); });
+      li.appendChild(k); li.appendChild(v);
+      [["↑", -1, "上へ"], ["↓", 1, "下へ"]].forEach(function (b, bi) {
+        var bt = el("button", { class: "btn small", type: "button", "aria-label": (i + 1) + "番目(" + (it.k || "項目") + ")を" + b[2] }, b[0]);
+        var to = i + b[1]; bt.disabled = to < 0 || to >= items.length;
+        bt.addEventListener("click", function () { var x = items.splice(i, 1)[0]; items.splice(to, 0, x); itemsUi({ i: to, btn: bi }); changed(); });
+        li.appendChild(bt);
+      });
+      var del = el("button", { class: "btn small", type: "button", "aria-label": (i + 1) + "番目(" + (it.k || "項目") + ")を消す" }, "×");
+      del.addEventListener("click", function () { items.splice(i, 1); itemsUi(items.length ? { i: Math.min(i, items.length - 1) } : { add: true }); changed(); });
+      li.appendChild(del);
+      ul.appendChild(li);
+    });
+    if (focus) {
+      var t = null;
+      if (focus.add) t = $("addItem");
+      else { var row = ul.querySelectorAll(".item")[focus.i]; if (row) { if (focus.btn != null) { var bs = row.querySelectorAll(".btn.small"); t = bs[focus.btn].disabled ? bs[1 - focus.btn] : bs[focus.btn]; } else t = row.querySelector("input.k"); } }
+      if (t) t.focus();
+    }
+  }
+  $("addItem").addEventListener("click", function () {
+    if (items.length >= MAX_ITEMS) {
+      setSt("itemSt", EDITION === "full" ? "項目は" + MAX_ITEMS + "個までです。" : "無料版は項目8個までです。買い切り版なら12個まで入れられます(テンプレートも10種)。", true);
+      return;
+    }
+    setSt("itemSt", "");
+    items.push({ k: "", v: "" }); itemsUi({ i: items.length - 1 }); changed();
+  });
+  $("preset").addEventListener("change", function () {
+    var key = this.value;
+    if (!PRESETS[key]) return;
+    var filled = items.some(function (x) { return x.v; });
+    if (filled && !window.confirm("今の項目と書いた中身を、テンプレートの項目に入れかえます。よろしいですか?")) { this.value = ""; return; }
+    items = presetItems(key); setSt("itemSt", "");
+    kidsMode = key === "kids";
+    var tt = $("in-title");
+    if (kidsMode && (!tt.value || tt.value === "自己紹介カード")) tt.value = "じこしょうかいカード";
+    if (!kidsMode && tt.value === "じこしょうかいカード") tt.value = "";
+    this.value = "";
+    itemsUi(); changed();
+  });
+
+  // ===== 設定 =====
+  var iconImg = null;
+  function settings() {
+    var s = {
+      name: oneLine($("in-name").value, 20), title: oneLine($("in-title").value, 20),
+      theme: THEMES[$("in-theme").value] ? $("in-theme").value : "pink",
+      size: SIZES[$("in-size").value] ? $("in-size").value : "wide",
+      accent: null, pattern: "none", icon: iconImg, kids: kidsMode
+    };
+    return extendSettings(s);
+  }
+
+  // ===== 描く =====
+  function lum(hex) {
+    var v = parseInt(hex.slice(1), 16), ch = [v >> 16 & 255, v >> 8 & 255, v & 255].map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  }
+  function mix(hex, to, k) {
+    var a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16);
+    var r = [16, 8, 0].map(function (sh) { return Math.round((a >> sh & 255) * (1 - k) + (b >> sh & 255) * k); });
+    return "#" + r.map(function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join("");
+  }
+  function themeOf(s) {
+    var th = Object.assign({}, THEMES[s.theme]);
+    if (s.accent) {
+      var a = s.accent;
+      if (lum(a) > 0.45) a = mix(a, "#000000", 0.35);   // 白い文字が読める濃さに
+      th = { bg: mix(s.accent, "#ffffff", 0.82), card: "#ffffff", accent: a, fg: "#26222a", sub: "#5e5862", line: mix(s.accent, "#ffffff", 0.6) };
+    }
+    th.onAccent = lum(th.accent) > 0.4 ? "#111111" : "#ffffff";
+    return th;
+  }
+  function fpx(ctx) { var m = /([\d.]+)px/.exec(ctx.font); return m ? parseFloat(m[1]) : 16; }
+  function setFont(ctx, px, w) { ctx.font = (w || "bold") + " " + Math.max(1, Math.floor(px)) + "px " + FONT; }
+  function ellipsis(ctx, text, maxW) {
+    if (ctx.measureText(text).width <= maxW) return text;
+    var a = Array.from(text);
+    while (a.length > 1 && ctx.measureText(a.join("") + "…").width > maxW) a.pop();
+    return a.join("") + "…";
+  }
+  function fitFont(ctx, text, maxW, px, minPx, w) {
+    px = Math.floor(px); setFont(ctx, px, w);
+    while (px > minPx && ctx.measureText(text).width > maxW) { px -= 1; setFont(ctx, px, w); }
+    return ellipsis(ctx, text, maxW);
+  }
+  function wrapLines(ctx, text, maxW, maxLines) {
+    if (maxLines <= 1) return [ellipsis(ctx, text, maxW)];
+    var a = Array.from(text), lines = [], cur = "";
+    while (a.length) {
+      if (ctx.measureText(cur + a[0]).width <= maxW || !cur) cur += a.shift();
+      else { lines.push(cur); cur = ""; if (lines.length === maxLines - 1) { lines.push(ellipsis(ctx, a.join(""), maxW)); return lines; } }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function rrect(ctx, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  // k: 実際の大きさに対する倍率(見本は小さく描く)
+  function draw(cv, s, list, info, k) {
+    var W = SIZES[s.size][0], H = SIZES[s.size][1], th = themeOf(s);
+    k = k || 1;
+    cv.width = Math.max(1, Math.round(W * k)); cv.height = Math.max(1, Math.round(H * k));
+    var ctx = cv.getContext("2d");
+    if (!ctx) throw new Error("no canvas");
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    var u = Math.min(W, H) / 1080, wide = W > H, a4 = s.size === "a4";
+    ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
+    drawPattern(ctx, s, th, W, H, u);
+    var pad = (a4 ? 90 : 44) * u, x0 = pad, y0 = pad, cw = W - pad * 2, ch = H - pad * 2;
+    ctx.fillStyle = th.card; rrect(ctx, x0, y0, cw, ch, 36 * u); ctx.fill();
+    ctx.strokeStyle = th.accent; ctx.lineWidth = 6 * u; rrect(ctx, x0, y0, cw, ch, 36 * u); ctx.stroke();
+    var ip = (wide ? 56 : 50) * u, ix = x0 + ip, iw = cw - ip * 2, y = y0 + ip * 0.9;
+    // 見出しの帯
+    var title = s.title || "自己紹介カード";
+    setFont(ctx, (wide ? 40 : 38) * u);
+    var tw = Math.min(ctx.measureText(title).width + 56 * u, iw);
+    ctx.fillStyle = th.accent; rrect(ctx, ix, y, tw, 64 * u, 32 * u); ctx.fill();
+    ctx.fillStyle = th.onAccent; ctx.textBaseline = "middle"; ctx.textAlign = "center";
+    ctx.fillText(fitFont(ctx, title, tw - 40 * u, (wide ? 40 : 38) * u, 18 * u), ix + tw / 2, y + 33 * u);
+    ctx.textAlign = "left";
+    y += 88 * u;
+    // アイコンと名前
+    var icon = (wide ? 200 : 190) * u, nx = ix;
+    if (s.icon) {
+      var cx = ix + icon / 2, cy = y + icon / 2, ik = Math.max(icon / s.icon.width, icon / s.icon.height);
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, icon / 2, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(s.icon, cx - s.icon.width * ik / 2, cy - s.icon.height * ik / 2, s.icon.width * ik, s.icon.height * ik); ctx.restore();
+      ctx.strokeStyle = th.accent; ctx.lineWidth = 6 * u; ctx.beginPath(); ctx.arc(cx, cy, icon / 2, 0, Math.PI * 2); ctx.stroke();
+      nx = ix + icon + 40 * u;
+    }
+    var nameH = s.icon ? icon : 130 * u, nmid = y + nameH / 2;
+    ctx.fillStyle = th.sub; setFont(ctx, 30 * u, "normal");
+    ctx.fillText(s.kids ? "なまえ" : "なまえ / NAME", nx, nmid - 50 * u);
+    if (s.name) { ctx.fillStyle = th.fg; ctx.fillText(fitFont(ctx, s.name, ix + iw - nx, 92 * u, 40 * u), nx, nmid + 22 * u); }
+    ctx.fillStyle = th.line; ctx.fillRect(nx, nmid + 76 * u, ix + iw - nx, 4 * u);
+    y += nameH + 36 * u;
+    // 項目
+    var n = list.length; info.minPx = 99; info.u = u;
+    if (!n) return cv;
+    var cols = wide ? (n > 4 ? 3 : 2) : (n > 3 ? 2 : 1);
+    if (a4 && n <= 6) cols = 1;
+    var rows = Math.ceil(n / cols), gap = 22 * u;
+    var areaH = y0 + ch - ip * 0.8 - y, cellW = (iw - gap * (cols - 1)) / cols, cellH = (areaH - gap * (rows - 1)) / rows;
+    var lblPx = Math.min((wide ? 36 : 30) * u, cellH * 0.2), valPx = Math.min((a4 ? 54 : wide ? 58 : 46) * u, cellH * (wide ? 0.28 : 0.24));
+    info.minPx = valPx / u; info.wide = wide;
+    list.forEach(function (it, i) {
+      var c = i % cols, r = Math.floor(i / cols), cx = ix + c * (cellW + gap), cy = y + r * (cellH + gap);
+      ctx.fillStyle = mix(th.line, "#ffffff", 0.55); rrect(ctx, cx, cy, cellW, cellH, 18 * u); ctx.fill();
+      // 項目名
+      setFont(ctx, lblPx);
+      var lw = Math.min(ctx.measureText(it.k || "　").width + 36 * u, cellW - 24 * u), lh = lblPx * 1.6;
+      ctx.fillStyle = th.accent; rrect(ctx, cx + 14 * u, cy + 14 * u, lw, lh, lh / 2); ctx.fill();
+      ctx.fillStyle = th.onAccent; ctx.textAlign = "center";
+      ctx.fillText(fitFont(ctx, it.k || "", lw - 24 * u, lblPx, 10 * u), cx + 14 * u + lw / 2, cy + 14 * u + lh / 2 + 1 * u);
+      ctx.textAlign = "left";
+      var vy = cy + 14 * u + lh + 10 * u, vh = cy + cellH - vy - 12 * u, vx = cx + 26 * u, vw = cellW - 52 * u;
+      if (it.v && vh >= valPx * 0.9) {
+        ctx.fillStyle = th.fg; setFont(ctx, valPx);
+        var maxLines = Math.max(1, Math.floor(vh / (valPx * 1.35)));
+        var ls = wrapLines(ctx, it.v, vw, maxLines);
+        var by = vy + (vh - ls.length * valPx * 1.35) / 2 + valPx * 0.68;
+        ls.forEach(function (l, j) { ctx.fillText(l, vx, by + j * valPx * 1.35); });
+      } else if (!it.v && vh > 24 * u) {
+        // 手書き用の線
+        var gl = Math.max(1, Math.min(3, Math.floor(vh / (60 * u))));
+        ctx.strokeStyle = th.line; ctx.lineWidth = 3 * u; ctx.setLineDash([10 * u, 10 * u]);
+        for (var g = 1; g <= gl; g++) { var ly = vy + vh * g / (gl + 0.2); ctx.beginPath(); ctx.moveTo(vx, ly); ctx.lineTo(vx + vw, ly); ctx.stroke(); }
+        ctx.setLineDash([]);
+      }
+    });
+    return cv;
+  }
+
+  // ===== 画面 =====
+  var last = null, rTimer = null, pTimer = null, pvUrl = null, pvBusy = false, pvAgain = false;
+  var pvCv = document.createElement("canvas");
+  function render() {
+    rTimer = null;
+    var s = settings();
+    syncExtra(s); saveLast();
+    var list = items.filter(function (x) { return x.k || x.v; });
+    var info = {};
+    var k = Math.min(1, 1200 / Math.max(SIZES[s.size][0], SIZES[s.size][1]));
+    try { draw(pvCv, s, list, info, k); }
+    catch (e) { last = null; clearTimeout(pTimer); $("printArea").innerHTML = ""; $("saveBtn").disabled = $("printBtn").disabled = true; setSt("st", "見本の画像を作れませんでした(メモリが足りない可能性があります)。", true); return; }
+    if ($("st").classList.contains("err")) setSt("st", "");
+    if (pvBusy) pvAgain = true;
+    else {
+      pvBusy = true;
+      pvCv.toBlob(function (bl) {
+        pvBusy = false;
+        if (bl) { var old = pvUrl; pvUrl = URL.createObjectURL(bl); $("pvImg").src = pvUrl; if (old) setTimeout(function () { URL.revokeObjectURL(old); }, 1000); }
+        if (pvAgain) { pvAgain = false; render(); }
+      }, "image/png");
+    }
+    var w = [], blank = list.filter(function (x) { return !x.v; }).length;
+    if (list.length && info.minPx < (info.wide ? 36 : 26)) w.push("文字が小さく、スマホでは読みにくいです。項目を減らすか、大きさを変えてください。");
+    $("warn").textContent = w.length ? "⚠ " + w.join(" ") : "";
+    var msg = list.length ? "項目" + list.length + "個" + (blank ? "(うち" + blank + "個は手書き用の線。空のまま印刷すると手書き用シートになります)" : "") + "。画像は" + SIZES[s.size][0] + "×" + SIZES[s.size][1] + "です。" + (s.size !== "a4" ? "印刷はA4縦の並びになります(大きさを「A4」にすると見本で確かめられます)。" : "") : "②で項目を入れてください。";
+    $("info").textContent = msg;
+    $("pvImg").alt = "自己紹介カードの見本。" + msg;
+    $("saveBtn").disabled = $("printBtn").disabled = false;
+    last = { s: s, list: list, blank: blank };
+    clearTimeout(pTimer); pTimer = setTimeout(buildPrintAsync, 1500);
+  }
+  function changed() { clearTimeout(rTimer); rTimer = setTimeout(render, 150); }
+  function flush() { if (rTimer) { clearTimeout(rTimer); render(); } }
+
+  var saving = false;
+  $("saveBtn").addEventListener("click", function () {
+    flush(); if (!last || saving) return;
+    var s = last.s, cv = document.createElement("canvas"), btn = this;
+    saving = true; btn.disabled = true;
+    function end() { saving = false; btn.disabled = false; cv.width = cv.height = 0; }
+    try { draw(cv, s, last.list, {}); } catch (e) { end(); setSt("st", "画像を作れませんでした。", true); return; }
+    cv.toBlob(function (b) {
+      end();
+      if (!b) { setSt("st", "画像を作れませんでした。", true); return; }
+      var a = document.createElement("a"), url = URL.createObjectURL(b);
+      a.href = url; a.download = "jikoshoukai_card.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      setSt("st", "画像を保存しました。");
+    }, "image/png");
+    track("jikoshoukai_save", { items: last.list.length, blank: last.blank, size: s.size, theme: s.accent ? "custom" : s.theme, icon: s.icon ? 1 : 0 });
+  });
+  function buildPrint() {
+    clearTimeout(pTimer); pTimer = null;
+    var area = $("printArea"); area.innerHTML = "";
+    if (!last) return null;
+    var s = Object.assign({}, last.s, { size: "a4" }), cv = document.createElement("canvas");
+    try { draw(cv, s, last.list, {}); } catch (e) { return null; }
+    var im = el("img", { alt: "" }); im.src = cv.toDataURL("image/png");
+    cv.width = cv.height = 0;
+    area.appendChild(im);
+    return im;
+  }
+  // Ctrl+Pに備えて、入力が止まってから印刷用の画像を作っておく(非同期)
+  var pToken = 0;
+  function buildPrintAsync() {
+    pTimer = null;
+    if (!last) return;
+    var s = Object.assign({}, last.s, { size: "a4" }), cv = document.createElement("canvas"), tk = ++pToken;
+    try { draw(cv, s, last.list, {}); } catch (e) { return; }
+    cv.toBlob(function (b) {
+      cv.width = cv.height = 0;
+      if (!b || tk !== pToken || pTimer || rTimer) return;
+      var area = $("printArea"), old = area.querySelector("img"), im = el("img", { alt: "" });
+      im.src = URL.createObjectURL(b);
+      area.innerHTML = ""; area.appendChild(im);
+      if (old && /^blob:/.test(old.src)) URL.revokeObjectURL(old.src);
+    }, "image/png");
+  }
+  var printing = false;
+  $("printBtn").addEventListener("click", function () {
+    if (printing) return;
+    flush(); pToken++; var im = buildPrint(); if (!im) return;
+    printing = true; setTimeout(function () { printing = false; }, 1500);
+    setSt("st", "印刷画面を開きました。用紙はA4・縦にしてください。");
+    track("jikoshoukai_print", { items: last.list.length, blank: last.blank, theme: last.s.accent ? "custom" : last.s.theme });
+    (im.decode ? im.decode().catch(function () {}) : Promise.resolve()).then(function () { setTimeout(function () { window.print(); }, 50); });
+  });
+  window.addEventListener("beforeprint", function () { if (rTimer || pTimer || !$("printArea").firstChild) { flush(); pToken++; buildPrint(); } });
+
+  // ===== アイコン =====
+  var iconToken = 0;
+  $("in-icon").addEventListener("change", function () {
+    var f = this.files && this.files[0], input = this;
+    if (!f) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { setSt("iconSt", "画像ファイル(JPEG・PNG・WebP)を選んでください。", true); input.value = ""; return; }
+    if (f.size > 30 * 1024 * 1024) { setSt("iconSt", "画像が大きすぎます(30MBまで)。", true); input.value = ""; return; }
+    var token = ++iconToken, url = URL.createObjectURL(f), im = new Image();
+    setSt("iconSt", "画像を読み込んでいます…");
+    im.onload = function () {
+      URL.revokeObjectURL(url);
+      if (token !== iconToken) return;
+      if (im.naturalWidth * im.naturalHeight > 40000000) { setSt("iconSt", "画像の画素数が大きすぎます(4000万画素まで)。", true); input.value = ""; return; }
+      var k = Math.min(1, 600 / Math.max(1, Math.min(im.naturalWidth, im.naturalHeight)), 4096 / Math.max(im.naturalWidth, im.naturalHeight, 1));
+      try {
+        var cv = document.createElement("canvas");
+        cv.width = Math.max(1, Math.round(im.naturalWidth * k)); cv.height = Math.max(1, Math.round(im.naturalHeight * k));
+        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+        iconImg = cv;
+      } catch (e) { setSt("iconSt", "画像が大きすぎて読み込めませんでした。", true); input.value = ""; return; }
+      setSt("iconSt", "アイコンを入れました(まん中を丸く切り抜きます)。");
+      $("iconFields").classList.remove("hidden");
+      render();
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); if (token !== iconToken) return; setSt("iconSt", "画像を読み込めませんでした(壊れているか、対応していない形式です)。", true); input.value = ""; };
+    im.src = url;
+  });
+  $("iconClear").addEventListener("click", function () { iconToken++; iconImg = null; $("in-icon").value = ""; setSt("iconSt", ""); $("iconFields").classList.add("hidden"); render(); $("in-icon").focus(); });
+
+  // ===== 設定の記憶(このブラウザだけ。画像は残さない) =====
+  var noSave = false;
+  function snapshot() {
+    var o = {};
+    document.querySelectorAll("[data-save]").forEach(function (e) { o[e.id] = e.type === "checkbox" ? e.checked : e.value; });
+    o.items = items; o.kids = kidsMode;
+    return o;
+  }
+  function applySnap(o) {
+    if (!o || typeof o !== "object") return;
+    document.querySelectorAll("[data-save]").forEach(function (e) {
+      if (e.type === "checkbox") { if (typeof o[e.id] === "boolean") e.checked = o[e.id]; return; }
+      if (typeof o[e.id] !== "string") return;
+      var v = o[e.id].slice(0, e.maxLength > 0 ? e.maxLength : 16);
+      if (e.tagName === "SELECT" && ![].some.call(e.options, function (op) { return op.value === v; })) return;
+      if (e.type === "color" && !/^#[0-9a-f]{6}$/i.test(v)) return;
+      e.value = v;
+    });
+    if (o.items) items = cleanItems(o.items);
+    kidsMode = o.kids === true;
+  }
+  function saveNow() { if (noSave) return; try { localStorage.setItem(LAST_KEY, JSON.stringify(snapshot())); } catch (e) {} }
+  var saveTimer = null;
+  function saveLast() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 300); }
+  window.addEventListener("pagehide", function () { if (rTimer) flush(); saveNow(); });
+
+  document.querySelectorAll("[data-save]").forEach(function (e) {
+    e.addEventListener(e.type === "text" || e.type === "color" ? "input" : "change", changed);
+  });
+  document.addEventListener("focusin", function (e) { document.body.classList.toggle("typing", e.target.tagName === "INPUT" && e.target.type === "text"); });
+  document.addEventListener("focusout", function () { document.body.classList.remove("typing"); });
+  $("resetAll").addEventListener("click", function () {
+    if (!window.confirm("入力した内容を全部消して、最初の状態に戻します。よろしいですか?")) return;
+    noSave = true;
+    try { localStorage.removeItem(LAST_KEY); } catch (e) {}
+    location.reload();
+  });
+
+  
+
+  try { applySnap(JSON.parse(localStorage.getItem(LAST_KEY) || "null")); } catch (e) {}
+  items = cleanItems(items);
+  if (EDITION !== "full") {
+    $("privacyNote").innerHTML = '入力した内容はどこにも送信されません(すべてこのブラウザの中で処理します)。このページでは利用状況の把握のためにアクセス解析(Google Analytics)を使っています。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用について</a>';
+  }
+  itemsUi();
+  render();
+})();
+</script>
+<!--UPSELL_JS_START-->
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search);
+  if (q.get("obs") === "1" || document.documentElement.classList.contains("obs")) return;
+  // 小さな案内(トースト)は、買い切り版がパソコン向けなので、マウス操作の広い画面でだけ出す
+  var pc = !!(window.matchMedia && matchMedia("(pointer:fine) and (min-width:720px)").matches);
+  var buy = document.getElementById("buyLink");
+  var pro = document.getElementById("pro-section");
+  if (!buy || !pro) return;
+  var FEATS = [], CALM = false;
+  var path = location.pathname.replace(/index\.html$/, "");
+  var KEY_CLOSED = "upsell_closed_until:" + path, KEY_SHOWN = "upsell_shown:" + path;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function gtagEv(name, p) { if (!window.dataLayer) return; (function () { window.dataLayer.push(arguments); })("event", name, p || {}); }
+
+  var shown = false;
+  function blocked() {
+    if (shown || sess(KEY_SHOWN) === "1") return true;
+    var until = Number(store(KEY_CLOSED) || 0);
+    return until && Date.now() < until;
+  }
+  function feats() {
+    if (FEATS.length) return FEATS;
+    var out = [];
+    var lis = pro.querySelectorAll(".feat-list li");
+    for (var i = 0; i < lis.length && out.length < 3; i++) {
+      var all = lis[i].textContent.replace(/\s+/g, " ").trim();
+      if (/スマホ|HTMLファイル|パソコンで使う/.test(all)) continue;
+      var st = lis[i].querySelectorAll("strong");
+      var t = st.length === 1 ? st[0].textContent : all.split(/[::。]/)[0];
+      t = t.replace(/[((][^()()]*[))]/g, "").replace(/\s+/g, " ").trim();
+      if (t.length > 40) t = t.slice(0, 39) + "…";
+      if (t) out.push(t);
+    }
+    return out;
+  }
+  // 「〜してください」「できません」など、失敗の表示が出ていたら案内しない
+  function failed() {
+    var els = document.querySelectorAll('[role="status"], [role="alert"], [aria-live]');
+    for (var i = 0; i < els.length; i++) {
+      if (pro.contains(els[i]) || !els[i].offsetParent) continue;
+      if (/ください|できません|できませんでした|失敗|ありません|エラー/.test(els[i].textContent)) return true;
+    }
+    return false;
+  }
+  function proVisible() {
+    var r = pro.getBoundingClientRect();
+    return r.top < innerHeight && r.bottom > 0;
+  }
+  function show(trigger) {
+    if (!pc || blocked() || (trigger === "action" && failed()) || proVisible()) return;
+    var list = feats();
+    if (!list.length) return;
+    shown = true;
+    sess(KEY_SHOWN, "1");
+    var box = document.createElement("aside");
+    box.className = "upsell-toast" + (CALM ? " upsell-calm" : "");
+    box.setAttribute("aria-label", "買い切り版のご案内");
+    box.setAttribute("aria-live", "polite");
+    document.body.appendChild(box);
+    var p = document.createElement("p");
+    p.textContent = trigger === "limit" && CALM ? "件数が多いときは、パソコン用の買い切り版(¥100・税込)で続けられます:"
+      : trigger === "limit"
+      ? "この先は買い切り版の機能です。パソコン用の買い切り版(¥100・税込)なら:"
+      : CALM ? "件数が多いときや、香典返しの準備をまとめたいときのために、パソコン用の買い切り版(¥100・税込)もあります:" : "うまくできましたか? パソコン用の買い切り版(¥100・税込)なら、さらに:";
+    var ul = document.createElement("ul");
+    list.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    var a = document.createElement("a");
+    a.className = "upsell-go";
+    a.id = "upsellToastLink";
+    a.href = buy.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "BOOTHで見る(新しいタブ)";
+    var bg = getComputedStyle(buy).backgroundColor;
+    if (bg && !/rgba?\(0, 0, 0, 0\)|transparent/.test(bg)) a.style.background = bg;
+    var x = document.createElement("button");
+    x.type = "button";
+    x.className = "upsell-x";
+    x.setAttribute("aria-label", "この案内を閉じる");
+    x.textContent = "×";
+    function close(remember) {
+      if (box.parentNode) box.parentNode.removeChild(box);
+      document.removeEventListener("keydown", onKey);
+      if (remember) store(KEY_CLOSED, String(Date.now() + 7 * 864e5));
+    }
+    // Escはページ側の操作(選択解除など)にも使われるので、案内の中にフォーカスがある時だけ閉じる
+    function onKey(e) { if (e.key === "Escape" && box.contains(document.activeElement)) close(true); }
+    x.addEventListener("click", function () { close(true); });
+    a.addEventListener("click", function () { setTimeout(function () { close(false); }, 0); });
+    document.addEventListener("keydown", onKey);
+    setTimeout(function () {
+      var note = document.createElement("small");
+      note.className = "upsell-note";
+      note.textContent = "スマホではファイルを開けない機種があります";
+      box.appendChild(x); box.appendChild(p); box.appendChild(ul); box.appendChild(a); box.appendChild(note);
+    }, 50);
+    gtagEv("upsell_show", { trigger: trigger });
+  }
+
+  // 保存・コピー・印刷・書き出しを押した直後(結果を受け取れたタイミング)
+  var OK = /保存|コピー|印刷|書き出|ダウンロード|共有|PDF/;
+  var NG = /読み込|リセット|消|削除|このブラウザに保存|確認|イメージを見る|戻/;
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, a[download], input[type=button], input[type=submit]") : null;
+    if (!el || el.closest("#pro-section, .upsell-toast, #anshin")) return;
+    var label = (el.textContent || el.value || "").replace(/\s+/g, " ");
+    if (!OK.test(label) || NG.test(label)) return;
+    setTimeout(function () { show("action"); }, 1500);
+  }, true);
+
+  // 無料版の上限まわり
+  // (1) ページが出す「買い切り版」の一文に、購入欄へのリンクを足す(スマホでも)。🔒のタブは薄く表示されているので入れない
+  // (2) 案内(パソコンのみ)は、はっきりした合図のときだけ出す: 🔒のクリック・買い切り版にふれたalert・
+  //     初めて出た「〜まで/のみ/以降/入っていません」の上限の一文(計算のたびに出る誘導文や、同じ文の描き直しでは出さない)
+  var SKIP = "#pro-section, .upsell-toast, .upsell-top, #anshin, a, button, label, select, option, h1, h2, h3, .badge, header, footer, nav, textarea, pre, code, [contenteditable], svg";
+  var LIMIT = /まで|のみ|以降|入っていません/;
+  var seenText = {}, ready = false;
+  function goPro(e) {
+    if (e) e.preventDefault();
+    pro.setAttribute("tabindex", "-1");
+    pro.scrollIntoView({ behavior: "smooth", block: "start" });
+    pro.focus({ preventScroll: true });
+  }
+  function linkify(root, deep) {
+    var limitHit = false;
+    var els = root.matches("p, div, span, li") ? [root] : [];
+    if (deep) els = els.concat([].slice.call(root.querySelectorAll("p, div, span, li")));
+    els.forEach(function (el) {
+      if (el.closest(SKIP) || el.closest('[role="radio"], [role="option"], [role="tab"], [role="button"], [tabindex]:not([tabindex="-1"])') || el.querySelector("a, button, p, div, li, input, label")) return;
+      // 選択肢の「○○(買い切り版)」ではなく、文として買い切り版にふれている要素だけ
+      var own = "";
+      for (var n = el.firstChild; n; n = n.nodeType === 1 && n.className === "upsell-inline" ? null : n.nextSibling) if (n.nodeType === 3) own += n.nodeValue;
+      own = own.trim();
+      if (own.indexOf("買い切り版") < 0 || /[((]買い切り版[))]$/.test(own) || /^🔒/.test(own)) return;
+      var key = own.replace(/\d+/g, "#");
+      if (ready && !seenText[key] && LIMIT.test(own) && !el.closest(".teaser, #teaser, [id$=teaser], #tz")) limitHit = true;
+      seenText[key] = 1;
+      if (el.querySelector(".upsell-inline")) return;
+      var a = document.createElement("a");
+      a.className = "upsell-inline";
+      a.href = "#pro-section";
+      a.setAttribute("aria-label", "くわしく:買い切り版の説明へ移動");
+      a.textContent = "くわしく";
+      var ar = document.createElement("span");
+      ar.setAttribute("aria-hidden", "true");
+      ar.textContent = " ↓";
+      a.appendChild(ar);
+      a.addEventListener("click", goPro);
+      el.appendChild(document.createTextNode(" "));
+      el.appendChild(a);
+    });
+    return limitHit;
+  }
+  linkify(document.body, true);
+  setTimeout(function () { ready = true; }, 1500);
+  var topLink = document.querySelector("#upsellTop a");
+  if (topLink) topLink.addEventListener("click", goPro);
+  new MutationObserver(function (ms) {
+    // 変わったところだけを調べる(足された要素はその中も、文字の変更は親要素だけ)
+    var hit = false, done = new Set();
+    function check(t, deep) {
+      if (!t || t.nodeType !== 1 || done.has(t) || t.closest(".upsell-toast")) return;
+      done.add(t);
+      if (linkify(t, deep)) hit = true;
+    }
+    ms.forEach(function (m) {
+      if (m.type === "characterData") { check(m.target.parentNode, false); return; }
+      check(m.target, false);
+      for (var i = 0; i < m.addedNodes.length; i++) if (m.addedNodes[i].nodeType === 1) check(m.addedNodes[i], true);
+    });
+    if (hit) setTimeout(function () { show("limit"); }, 800);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, div, span, li") : null;
+    var first = el && el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue : "";
+    if (!/^\s*🔒/.test(first) || e.target.closest("#pro-section")) return;
+    if (pc) setTimeout(function () { show("limit"); }, 300); else goPro();
+  }, true);
+  var origAlert = window.alert;
+  window.alert = function (msg) {
+    var r = origAlert.apply(window, arguments);
+    if (/買い切り版/.test(String(msg))) setTimeout(function () { show("limit"); }, 300);
+    return r;
+  };
+})();
+</script>
+<!--UPSELL_JS_END-->
+</body>
+</html>
